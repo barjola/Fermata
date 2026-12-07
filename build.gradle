@@ -76,7 +76,7 @@ subprojects {
             vectorDrawables.useSupportLibrary = true
             testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
             resConfigs 'en', 'ru', 'it', 'tr', 'de', 'pt', 'vi', 'pl', 'hr', 'ja', 'zh_TW', 'ko',
-                    'fr', 'ro', 'ar', 'es', 'km'
+                    'fr', 'ro', 'ar', 'es', 'km', 'bg'
         }
 
         if (isDynFeature) {
@@ -96,6 +96,12 @@ subprojects {
         buildFeatures {
             buildConfig = true
             resValues = true
+        }
+
+        packagingOptions {
+            resources {
+                excludes += ['META-INF/*.version', 'META-INF/LICENSE.md']
+            }
         }
 
         compileOptions {
@@ -122,8 +128,10 @@ subprojects {
     configurations.configureEach {
         resolutionStrategy {
             preferProjectModules()
+            force "androidx.fragment:fragment:${libs.versions.androidxFragment.get()}"
             eachDependency { details ->
-                if (details.requested.group == 'com.google.guava' && details.requested.name == 'guava') {
+                if ('com.google.guava'.equals(details.requested.group) &&
+                        'guava'.equals(details.requested.name)) {
                     details.useVersion GUAVA_VERSION
                 }
             }
